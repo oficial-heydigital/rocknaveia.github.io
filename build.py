@@ -99,6 +99,13 @@ if Path("instagram.json").exists():
     except Exception as e:
         print("instagram.json inválido:", e)
 
+urgent = {}
+if Path("urgent.json").exists():
+    try:
+        urgent = json.loads(Path("urgent.json").read_text(encoding="utf-8"))
+    except Exception as e:
+        print("urgent.json inválido:", e)
+
 (OUT / "data" / "site.json").write_text(
-    json.dumps({"albums": albums, "videos": videos, "posts": posts, "events": events, "instagram": instagram}, ensure_ascii=False), encoding="utf-8")
+    json.dumps({"albums": albums, "videos": videos, "posts": posts, "events": events, "instagram": instagram, "urgent": urgent}, ensure_ascii=False), encoding="utf-8")
 print(f"{len(albums)} álbuns, {len(videos)} vídeos, {len(posts)} posts, {len(events)} eventos")

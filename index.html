@@ -124,6 +124,40 @@
       .nav nav a:hover {
         color: var(--y);
       }
+      #urgent {
+        background: linear-gradient(90deg, #7a1d3f, #2b2406);
+        border-bottom: 1px solid var(--p);
+      }
+      #urgent[hidden] {
+        display: none;
+      }
+      .urgent-inner {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 14px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        flex-wrap: wrap;
+        text-align: center;
+      }
+      .urgent-inner strong {
+        color: var(--y);
+        font-size: 1.05rem;
+      }
+      .urgent-inner p {
+        margin: 0;
+        color: var(--tx);
+      }
+      .urgent-inner a {
+        color: #0d0d0d;
+        background: var(--y);
+        border-radius: 999px;
+        padding: 8px 16px;
+        font-weight: 700;
+        text-decoration: none;
+      }
       @media (max-width: 760px) {
         .nav nav {
           display: none;
@@ -457,6 +491,13 @@
         </nav>
       </div>
     </header>
+    <section id="urgent" aria-label="Mensagem urgente" hidden>
+      <div class="urgent-inner">
+        <strong id="urgent-title"></strong>
+        <p id="urgent-message"></p>
+        <a id="urgent-link" target="_blank" rel="noopener" hidden></a>
+      </div>
+    </section>
     <main>
       <section id="inicio" class="hero">
         <div class="w fade">

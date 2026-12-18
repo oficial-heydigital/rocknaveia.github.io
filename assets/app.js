@@ -28,6 +28,15 @@ document.addEventListener('keydown',function(e){if(!$('lb').classList.contains('
 var sx=0;$('lb').addEventListener('touchstart',function(e){sx=e.touches[0].clientX});
 $('lb').addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50&&list.length>1)step(d<0?1:-1)});
 fetch('data/site.json').then(function(r){return r.json()}).then(function(D){
+ var U=D.urgent||{};
+ if(U.enabled&&U.message){
+  $('urgent-title').textContent=U.title||'Aviso importante';
+  $('urgent-message').textContent=U.message;
+  if(/^https?:\/\//.test(U.link||'')){
+   $('urgent-link').href=U.link;$('urgent-link').textContent=U.linkLabel||'Saiba mais';$('urgent-link').hidden=false;
+  }
+  $('urgent').hidden=false;
+ }
  if(!(C.calendarId&&C.apiKey))drawEvents(D.events||[]);
  var A=D.albums||[];
  $('albums').innerHTML=A.length?A.map(function(a,i){return'<button class="card alb" data-i="'+i+'"><img loading="lazy" alt="Capa do álbum '+esc(a.title)+'" src="'+a.photos[0].full+'"><div><h3>'+esc(a.title)+'</h3><p>'+(a.date?fd(a.date)+' · ':'')+a.photos.length+' fotos</p></div></button>'}).join(''):'<p>Em breve, fotos dos nossos shows!</p>';
